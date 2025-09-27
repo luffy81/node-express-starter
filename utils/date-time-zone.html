@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasi Utilitas DateTimeZone</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        h1, h2, h3, h4 {
+            border-bottom: 1px solid #eaecef;
+            padding-bottom: 10px;
+            color: #111;
+        }
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 2em; margin-top: 40px;}
+        h3 { font-size: 1.5em; margin-top: 30px;}
+        h4 { font-size: 1.2em; margin-top: 25px; border-bottom: none;}
+        code {
+            background-color: #f6f8fa;
+            padding: .2em .4em;
+            margin: 0;
+            font-size: 85%;
+            border-radius: 6px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        }
+        pre {
+            background-color: #f6f8fa;
+            padding: 16px;
+            overflow: auto;
+            border-radius: 6px;
+            border: 1px solid #eaecef;
+        }
+        pre code {
+            padding: 0;
+            margin: 0;
+            font-size: 100%;
+            background-color: transparent;
+            border: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+            display: block;
+            overflow-x: auto;
+        }
+        th, td {
+            border: 1px solid #dfe2e5;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+        }
+        tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        nav {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        hr {
+            height: .25em;
+            padding: 0;
+            margin: 24px 0;
+            background-color: #e1e4e8;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dokumentasi Utilitas DateTimeZone</h1>
+    <p><code>DateTimeZone</code> adalah sebuah kelas utilitas (wrapper) Node.js yang dibangun di atas <code>Day.js</code> untuk menyederhanakan manipulasi tanggal dan waktu, dengan fokus utama pada penanganan zona waktu (timezone) yang fleksibel. Utilitas ini menyediakan <i>fluent interface</i> (method chaining) yang intuitif untuk membuat kode lebih mudah dibaca dan ditulis.</p>
+
+    <h2>Fitur Utama</h2>
+    <ul>
+        <li><strong>Inisialisasi Fleksibel</strong>: Buat instance waktu dengan zona waktu IANA (<code>Asia/Jakarta</code>), offset UTC (<code>+7</code>, <code>-05:00</code>), atau default ke <code>UTC</code>.</li>
+        <li><strong>Fluent Interface</strong>: Lakukan beberapa operasi secara berantai dalam satu baris kode.</li>
+        <li><strong>Konversi Timezone Mudah</strong>: Konversi waktu antar zona waktu atau offset dengan satu panggilan metode.</li>
+        <li><strong>Immutable-Safe</strong>: Metode seperti <code>calculateAge</code> tidak mengubah data input asli, mencegah <i>bug side-effect</i>.</li>
+        <li><strong>Utilitas Bawaan</strong>: Dilengkapi dengan fungsi tambahan seperti kalkulator umur dan generator rentang tanggal.</li>
+        <li><strong>Ringan & Cepat</strong>: Ditenagai oleh <code>Day.js</code>, alternatif modern yang lebih cepat dan ringan dari <code>moment.js</code>.</li>
+    </ul>
+
+    <nav>
+        <h2>Daftar Isi</h2>
+        <ol>
+            <li><a href="#instalasi">Instalasi</a></li>
+            <li><a href="#cara-penggunaan">Cara Penggunaan</a>
+                <ul>
+                    <li><a href="#inisialisasi">Inisialisasi (Constructor)</a></li>
+                    <li><a href="#method-chaining">Method Chaining (Fluent Interface)</a></li>
+                </ul>
+            </li>
+            <li><a href="#referensi-api">Referensi API</a></li>
+            <li><a href="#contoh-kasus">Contoh Kasus Lengkap</a></li>
+        </ol>
+    </nav>
+    <hr>
+    <h2 id="instalasi">Instalasi</h2>
+    <ol>
+        <li>Simpan kode kelas <code>DateTimeZone</code> dalam sebuah file, misalnya <code>DateTimeZone.js</code>.</li>
+        <li>Pastikan Anda memiliki <code>dayjs</code> terinstal di proyek Anda. Jika belum, jalankan:
+            <pre><code>npm install dayjs</code></pre>
+        </li>
+        <li>Impor kelas ke dalam file proyek Anda:
+            <pre><code>const { DateTimeZone } = require('./path/to/DateTimeZone.js');</code></pre>
+        </li>
+    </ol>
+
+    <h2 id="cara-penggunaan">Cara Penggunaan</h2>
+
+    <h3 id="inisialisasi">Inisialisasi (Constructor)</h3>
+    <p>Anda dapat membuat instance baru dari <code>DateTimeZone</code> dengan beberapa cara:</p>
+    <h4>1. Tanpa Parameter (Default ke UTC)</h4>
+    <pre><code>// Waktu saat ini dalam UTC
+const utcTime = new DateTimeZone();</code></pre>
+
+    <h4>2. Dengan Nama Timezone IANA</h4>
+    <pre><code>// Waktu saat ini di Jakarta
+const jakartaTime = new DateTimeZone({ timeZone: 'Asia/Jakarta' });</code></pre>
+
+    <h4>3. Dengan Offset UTC</h4>
+    <pre><code>// Waktu saat ini di zona UTC+7
+const wibTime = new DateTimeZone({ timeZone: '+7' });
+
+// Waktu saat ini di zona UTC-5 (misalnya, New York EST)
+const nyTime = new DateTimeZone({ timeZone: '-05:00' });</code></pre>
+    
+    <h3 id="method-chaining">Method Chaining (Fluent Interface)</h3>
+    <p>Sebagian besar metode mengembalikan <i>instance</i> dari kelas itu sendiri, memungkinkan Anda untuk menyambung beberapa metode secara bersamaan.</p>
+    <pre><code>const result = new DateTimeZone({ timeZone: 'Asia/Jakarta' })
+  .add(5, 'day')
+  .subtract(2, 'hour')
+  .convertTo('Europe/London')
+  .format('YYYY-MM-DD HH:mm');
+
+console.log(result);</code></pre>
+    <hr>
+    <h2 id="referensi-api">Referensi API</h2>
+    
+    <h3><code>new DateTimeZone(conf)</code></h3>
+    <p>Membuat instance <code>DateTimeZone</code> baru.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>conf</code></td><td>Object</td><td>Objek konfigurasi.</td><td>Opsional</td></tr>
+            <tr><td><code>conf.timeZone</code></td><td>String</td><td>String zona waktu. Menerima nama IANA, offset UTC, atau <code>'utc'</code>. Defaultnya adalah <code>'utc'</code>.</td><td>Opsional</td></tr>
+        </tbody>
+    </table>
+
+    <h3><code>.set(date, format)</code></h3>
+    <p>Mengatur ulang nilai waktu dari instance yang ada.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>date</code></td><td>String, Date, Dayjs</td><td>Nilai tanggal/waktu yang baru.</td><td>Wajib</td></tr>
+            <tr><td><code>format</code></td><td>String</td><td>Format dari <code>date</code> jika berupa string (misal: 'YYYY-MM-DD').</td><td>Opsional</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>DateTimeZone</code> untuk method chaining.</p>
+
+    <h3><code>.add(val, type)</code></h3>
+    <p>Menambahkan sejumlah waktu ke tanggal saat ini.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>val</code></td><td>Number</td><td>Nilai yang akan ditambahkan.</td><td>Wajib</td></tr>
+            <tr><td><code>type</code></td><td>String</td><td>Unit waktu (misal: 'day', 'month', 'year', 'hour').</td><td>Wajib</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>DateTimeZone</code> untuk method chaining.</p>
+    
+    <h3><code>.subtract(val, type)</code></h3>
+    <p>Mengurangkan sejumlah waktu dari tanggal saat ini.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>val</code></td><td>Number</td><td>Nilai yang akan dikurangkan.</td><td>Wajib</td></tr>
+            <tr><td><code>type</code></td><td>String</td><td>Unit waktu (misal: 'day', 'month', 'year', 'hour').</td><td>Wajib</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>DateTimeZone</code> untuk method chaining.</p>
+    
+    <h3><code>.convertTo(targetZone)</code></h3>
+    <p>Mengonversi waktu instance ke zona waktu lain tanpa mengubah momen waktunya.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>targetZone</code></td><td>String</td><td>Zona waktu tujuan. Menerima nama IANA, offset UTC, atau 'utc'.</td><td>Wajib</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>DateTimeZone</code> untuk method chaining.</p>
+    
+    <h3><code>.format(format)</code></h3>
+    <p>Mengembalikan representasi string dari tanggal/waktu sesuai format yang diberikan.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>format</code></td><td>String</td><td>String format keluaran (misal: 'YYYY-MM-DD HH:mm:ss'). Jika 'unix', akan mengembalikan timestamp milidetik. Default: 'YYYY-MM-DD HH:mm:ss'.</td><td>Opsional</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>String</code> atau <code>Number</code>.</p>
+    
+    <h3><code>.get()</code></h3>
+    <p>Mengembalikan objek <code>dayjs</code> internal mentah.</p>
+    <p><b>Mengembalikan:</b> Objek <code>Dayjs</code>.</p>
+    
+    <h3><code>.calculateAge(birthDate)</code></h3>
+    <p>Menghitung umur dalam tahun, bulan, dan hari dari tanggal lahir yang diberikan.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>birthDate</code></td><td>String, Date, Dayjs</td><td>Tanggal lahir.</td><td>Wajib</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>Object</code> { years: number, months: number, days: number }.</p>
+    
+    <h3><code>DateTimeZone.getBetweenDates(...)</code> (Static)</h3>
+    <p>Metode <b>statis</b> yang menghasilkan larik (array) tanggal di antara dua tanggal.</p>
+    <table>
+        <thead><tr><th>Parameter</th><th>Tipe</th><th>Deskripsi</th><th>Wajib/Opsional</th></tr></thead>
+        <tbody>
+            <tr><td><code>startDate</code></td><td>String, Date, Dayjs</td><td>Tanggal mulai.</td><td>Wajib</td></tr>
+            <tr><td><code>endDate</code></td><td>String, Date, Dayjs</td><td>Tanggal selesai.</td><td>Wajib</td></tr>
+            <tr><td><code>format</code></td><td>String</td><td>Format string untuk setiap tanggal dalam larik. Default: 'YYYY-MM-DD'.</td><td>Opsional</td></tr>
+            <tr><td><code>stepType</code></td><td>String</td><td>Unit langkah (misal: 'day', 'month'). Default: 'day'.</td><td>Opsional</td></tr>
+        </tbody>
+    </table>
+    <p><b>Mengembalikan:</b> <code>Array</code> berisi string tanggal.</p>
+    <hr>
+    <h2 id="contoh-kasus">Contoh Kasus Lengkap</h2>
+    
+    <h4>Kasus 1: Jadwal Rapat Lintas Negara</h4>
+    <p>"Saya di Jakarta (WIB/UTC+7) ingin menjadwalkan rapat jam 9 pagi tanggal 28 Juni 2025. Jam berapa itu untuk rekan saya di New York (EDT/UTC-4)?"</p>
+    <pre><code>const meetingTimeJKT = new DateTimeZone({ timeZone: 'Asia/Jakarta' })
+  .set('2025-06-28 09:00:00');
+
+const timeInNY = meetingTimeJKT.convertTo('America/New_York');
+
+console.log(`Waktu rapat di Jakarta: ${meetingTimeJKT.format('llll')}`);
+console.log(`Waktu rapat di New York: ${timeInNY.format('llll')}`);
+</code></pre>
+
+    <h4>Kasus 2: Menampilkan Tanggal Postingan dari Timestamp</h4>
+    <p>"Sebuah postingan disimpan di database dengan timestamp Unix <code>1751169000000</code>. Tampilkan tanggal postingan tersebut dalam zona waktu pengguna (misal: WIB)."</p>
+    <pre><code>const timestamp = 1751169000000;
+
+const postDate = new DateTimeZone({ timeZone: '+7' }) // Set ke WIB
+  .set(timestamp)
+  .format('D MMMM YYYY, pukul HH:mm');
+
+console.log(`Diposting pada: ${postDate}`);
+</code></pre>
+    
+</body>
+</html>
